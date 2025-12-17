@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Все посты</h1>
+
+{% for p in posts %}
+  <div class="card row-space">
+    <div>
+      <b>{{ p.title }}</b><br>
+      Автор: {{ p.author.username if p.author }}
+    </div>
+
+    <form method="post" action="/admin/posts/{{ p.id }}/delete">
+      <button class="btn btn-danger">Удалить</button>
+    </form>
+  </div>
+{% endfor %}
+
+{% endblock %}

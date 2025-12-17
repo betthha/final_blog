@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h1 style="margin:0">{{ profile.username }}</h1>
+  <p class="small">Посты пользователя</p>
+</div>
+
+{% if posts and posts|length > 0 %}
+  {% for p in posts %}
+    <div class="card">
+      <div class="row-space">
+        <h2 style="margin:0"><a href="/posts/{{ p.id }}">{{ p.title }}</a></h2>
+
+        {% if user and (user.id == p.author_id or user.role == "admin") %}
+          <div class="row">
+            <a class="btn" href="/posts/{{ p.id }}/edit">Редактировать</a>
+            <form method="post" action="/posts/{{ p.id }}/delete" style="margin:0">
+              <button class="btn btn-danger" type="submit">Удалить</button>
+            </form>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="meta">
+        <span class="small">{{ p.created_at }}</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div>{{ p.body }}</div>
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="card">
+    <p class="small">Постов пока нет.</p>
+  </div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Редактировать пост</h1>
+
+<form class="card" method="post" action="/posts/{{ post.id }}/edit">
+  <div class="field">
+    <label>Заголовок</label>
+    <input name="title" value="{{ post.title }}" required>
+  </div>
+
+  <div class="field">
+    <label>Текст</label>
+    <textarea name="body" required>{{ post.body }}</textarea>
+  </div>
+
+  <div class="field">
+    <label>Тэги (через запятую)</label>
+    <input name="tags"
+           value="{% for t in post.tags %}{{ t.name }}{% if not loop.last %}, {% endif %}{% endfor %}">
+  </div>
+
+  <div class="row">
+    <button class="btn btn-primary" type="submit">Сохранить</button>
+    <a class="btn" href="/posts/{{ post.id }}">Отмена</a>
+  </div>
+</form>
+
+{% endblock %}

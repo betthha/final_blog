@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Лента постов</h1>
+
+<form method="get" action="/" class="card">
+  <div class="field">
+    <input name="search" value="{{ search }}" placeholder="поиск по заголовку/тексту">
+  </div>
+  <button class="btn btn-primary" type="submit">Искать</button>
+</form>
+
+{% for p in posts %}
+  <div class="card">
+    <div class="row-space">
+      <h2 style="margin:0">
+        <a href="/posts/{{ p.id }}">{{ p.title }}</a>
+      </h2>
+      <div class="small">⭐ {{ p.avg_rating }}</div>
+    </div>
+
+    <div class="meta">
+      <span>Автор: {{ p.author }}</span>
+      {% if p.is_favorite %}<span>❤️ в избранном</span>{% endif %}
+    </div>
+
+    <div class="divider"></div>
+
+    <div>{{ p.body }}</div>
+
+    {% if p.tags and p.tags|length > 0 %}
+      <div class="tags">
+        {% for t in p.tags %}
+          <span class="tag">{{ t }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endfor %}
+
+<div class="pager">
+  <div class="small">Страница {{ page }} / {{ pages }}</div>
+  <div class="row">
+    {% if page > 1 %}
+      <a class="btn" href="/?search={{ search }}&page={{ page-1 }}">← Назад</a>
+    {% endif %}
+    {% if page < pages %}
+      <a class="btn" href="/?search={{ search }}&page={{ page+1 }}">Вперёд →</a>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

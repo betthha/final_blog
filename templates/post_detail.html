@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <div class="row-space">
+    <h1 style="margin:0">{{ post.title }}</h1>
+
+    {% if user and (user.id == post.author_id or user.role == "admin") %}
+      <div class="row">
+        <a class="btn" href="/posts/{{ post.id }}/edit">Редактировать</a>
+        <form method="post" action="/posts/{{ post.id }}/delete" style="margin:0">
+          <button class="btn btn-danger" type="submit">Удалить</button>
+        </form>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="meta">
+    <span>Автор: {{ post.author.username }}</span>
+    <span>⭐ {{ avg_rating }}</span>
+  </div>
+
+  {% if post.tags and post.tags|length > 0 %}
+    <div class="tags">
+      {% for t in post.tags %}
+        <span class="tag">{{ t.name }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="divider"></div>
+
+  <div>{{ post.body }}</div>
+</div>
+
+{% if user %}
+  <div class="card">
+    <h3>Избранное</h3>
+    <form method="post" action="/posts/{{ post.id }}/favorite" style="margin:0">
+      {% if is_favorite %}
+        <button class="btn" type="submit">Убрать из избранного</button>
+      {% else %}
+        <button class="btn btn-primary" type="submit">Добавить в избранное</button>
+      {% endif %}
+    </form>
+
+    <div class="divider"></div>
+
+    <h3>Оценка</h3>
+    <form method="post" action="/posts/{{ post.id }}/rating">
+      <div class="field">
+        <input name="value" type="number" min="1" max="5" value="{{ user_rating or 5 }}">
+      </div>
+      <button class="btn btn-primary" type="submit">Поставить</button>
+    </form>
+
+    <div class="divider"></div>
+
+    <h3>Комментарий</h3>
+    <form method="post" action="/posts/{{ post.id }}/comment">
+      <div class="field">
+        <input name="body" placeholder="Ваш комментарий">
+      </div>
+      <button class="btn" type="submit">Отправить</button>
+    </form>
+  </div>
+{% else %}
+  <div class="card">
+    <p class="small">Войдите, чтобы ставить оценки, писать комментарии и добавлять в избранное.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="/login">Войти</a>
+      <a class="btn" href="/register">Регистрация</a>
+    </div>
+  </div>
+{% endif %}
+
+<div class="card">
+  <h3>Комментарии</h3>
+
+  {% if post.comments and post.comments|length > 0 %}
+    {% for c in post.comments %}
+      <div class="divider"></div>
+      <div class="meta">
+        <span><b>{{ c.author.username }}</b></span>
+        <span class="small">{{ c.created_at }}</span>
+      </div>
+      <div>{{ c.body }}</div>
+    {% endfor %}
+  {% else %}
+    <p class="small">Комментариев пока нет.</p>
+  {% endif %}
+</div>
+
+{% endblock %}
+{% for c in post.comments %}
+  <div class="divider"></div>
+
+  <div class="row-space meta">
+    <div class="row" style="gap:12px">
+      <span><b>{{ c.author.username }}</b></span>
+      <span class="small">{{ c.created_at }}</span>
+    </div>
+
+    {% if user and (user.id == c.author_id or user.role == "admin") %}
+      <form method="post" action="/comments/{{ c.id }}/delete" style="margin:0">
+        <button class="btn btn-danger" type="submit">Удалить</button>
+      </form>
+    {% endif %}
+  </div>
+
+  <div>{{ c.body }}</div>
+{% endfor %}

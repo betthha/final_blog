@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Админ-панель</h1>
+
+<div class="card">
+  <p><b>Пользователей:</b> {{ stats.users }}</p>
+  <p><b>Постов:</b> {{ stats.posts }}</p>
+</div>
+
+<div class="row">
+  <a class="btn" href="/admin/users">Пользователи</a>
+  <a class="btn" href="/admin/posts">Посты</a>
+</div>
+
+{% endblock %}

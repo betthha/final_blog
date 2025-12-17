@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Поиск пользователей</h1>
+
+<form class="card" method="get" action="/users/search">
+  <div class="field">
+    <input name="q" value="{{ q }}" placeholder="ник">
+  </div>
+  <button class="btn btn-primary" type="submit">Искать</button>
+</form>
+
+{% if q and users|length == 0 %}
+  <div class="card">
+    <p>Ничего не найдено.</p>
+  </div>
+{% endif %}
+
+{% if users and users|length > 0 %}
+  <div class="card">
+    <h3>Результаты</h3>
+    <ul style="margin:0; padding-left: 18px;">
+      {% for u in users %}
+        <li><a href="/users/{{ u.id }}">{{ u.username }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+{% endblock %}
+
+<ul>
+{% for u in users %}
+    <li>
+        <a href="/users/{{ u.id }}">{{ u.username }}</a>
+    </li>
+{% endfor %}
+</ul>

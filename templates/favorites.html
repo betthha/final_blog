@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Избранное</h1>
+
+{% if not posts %}
+  <p>Пока нет избранных постов.</p>
+{% else %}
+  {% for p in posts %}
+    <div class="post-card">
+      <h2><a href="/posts/{{ p.id }}">{{ p.title }}</a></h2>
+      <p style="white-space:pre-wrap">{{ p.body[:200] }}{% if p.body|length > 200 %}...{% endif %}</p>
+    </div>
+  {% endfor %}
+{% endif %}
+
+{% endblock %}

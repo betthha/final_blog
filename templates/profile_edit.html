@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Редактировать профиль</h1>
+
+<form class="card" method="post" action="/users/me/edit">
+  <div class="field">
+    <label>Ник</label>
+    <input name="username" value="{{ user.username }}" required>
+  </div>
+
+  <div class="field">
+    <label>О себе</label>
+    <textarea name="bio">{{ user.bio or "" }}</textarea>
+  </div>
+
+  <div class="field">
+    <label>Аватар (url)</label>
+    <input name="avatar_url" value="{{ user.avatar_url or "" }}">
+  </div>
+
+  <div class="row">
+    <button class="btn btn-primary" type="submit">Сохранить</button>
+    <a class="btn" href="/users/me">Отмена</a>
+  </div>
+</form>
+
+{% endblock %}

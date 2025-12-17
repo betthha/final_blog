@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Пользователи</h1>
+
+{% for u in users %}
+  <div class="card row-space">
+    <div>
+      <b>{{ u.username }}</b> ({{ u.email }}) — {{ u.role }}
+    </div>
+
+    <div class="row">
+      <form method="post" action="/admin/users/{{ u.id }}/role">
+        <select name="role">
+          <option value="user" {% if u.role =="user" %}selected{% endif %}>user</option>
+          <option value="admin" {% if u.role =="admin" %}selected{% endif %}>admin</option>
+        </select>
+        <button class="btn">Сохранить</button>
+      </form>
+
+      <form method="post" action="/admin/users/{{ u.id }}/delete">
+        <button class="btn btn-danger">Удалить</button>
+      </form>
+    </div>
+  </div>
+{% endfor %}
+
+{% endblock %}

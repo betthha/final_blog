@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Создать пост</h1>
+
+<form class="card" method="post" action="/posts">
+  <div class="field">
+    <label>Заголовок</label>
+    <input name="title" required>
+  </div>
+
+  <div class="field">
+    <label>Текст</label>
+    <textarea name="body" required></textarea>
+  </div>
+
+  <div class="field">
+    <label>Тэги (через запятую)</label>
+    <input name="tags" placeholder="например: python, fastapi, sql">
+  </div>
+
+  <button class="btn btn-primary" type="submit">Опубликовать</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>{{ page_title if page_title else "Посты" }}</h1>
+
+{% if stats %}
+  <div class="card" style="margin-bottom: 12px;">
+    <p><b>Постов:</b> {{ stats.posts }}</p>
+    <p><b>Комментариев к моим постам:</b> {{ stats.comments }}</p>
+    <p><b>Добавлений в избранное:</b> {{ stats.favorites }}</p>
+    <p><b>Средний рейтинг:</b> {{ stats.avg_rating }}</p>
+  </div>
+{% endif %}
+
+{% if posts and posts|length > 0 %}
+  {% for p in posts %}
+    <div class="card">
+      <div class="row-space">
+        <h2 style="margin:0"><a href="/posts/{{ p.id }}">{{ p.title }}</a></h2>
+
+        {% if user and (user.id == p.author_id or user.role == "admin") %}
+          <div class="row">
+            <a class="btn" href="/posts/{{ p.id }}/edit">Редактировать</a>
+            <form method="post" action="/posts/{{ p.id }}/delete" style="margin:0">
+              <button class="btn btn-danger" type="submit">Удалить</button>
+            </form>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="meta">
+        <span>Автор: {{ p.author.username if p.author else "" }}</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="white-space:pre-wrap">{{ p.body }}</div>
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="card">
+    <p class="small">{{ empty_text if empty_text else "Пока пусто." }}</p>
+  </div>
+{% endif %}
+
+{% endblock %}

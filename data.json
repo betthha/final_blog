@@ -1,0 +1,40 @@
+{
+  "users": {
+    "1": {
+      "id": 1,
+      "email": "diana@gmail.com",
+      "login": "diana",
+      "password": "diana!",
+      "created_at": "2025-10-02 11:35:47.572854",
+      "updated_at": "2025-10-02 11:35:47.572854"
+    },
+    "2": {
+      "id": 2,
+      "email": "oksana@gmail.com",
+      "login": "oksana",
+      "password": "pyzya!",
+      "created_at": "2025-10-02 11:37:45.961962",
+      "updated_at": "2025-10-02 11:37:45.961962"
+    }
+  },
+  "posts": {
+    "1": {
+      "id": 1,
+      "author_id": 1,
+      "title": "Параметры",
+      "content": "Решайте параметры. Решайте их",
+      "created_at": "2025-10-02 11:36:21.391378",
+      "updated_at": "2025-10-02 11:36:34.737532"
+    },
+    "2": {
+      "id": 2,
+      "author_id": 2,
+      "title": "Селедка",
+      "content": "Селедка с картошкой рецептуывап",
+      "created_at": "2025-10-02 11:38:11.289735",
+      "updated_at": "2025-10-02 11:46:23.533650"
+    }
+  },
+  "next_user_id": 3,
+  "next_post_id": 3
+}
